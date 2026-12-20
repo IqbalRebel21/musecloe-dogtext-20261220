@@ -1,46 +1,107 @@
-"""The funniest text a dog would send its owner.
+"""
+Dogtext one-liner entry.
 
-Candidate selection followed the judge brief in order: a believable dog
-text first, then a real laugh from surprise and absurd specificity, then
-concrete dog concerns, clean single-line delivery, and a fresh premise.
+Premise: a text message sent by a dog to its owner. The joke has to land
+in a single line, in a recognisably canine voice, without any setup
+outside the line itself. The chosen line is:
 
-The first three obvious ideas were discarded before drafting:
-  1. asking where the food or treats are;
-  2. demanding a walk right now;
-  3. reporting a squirrel outside.
+    update: i buried your car keys in the yard for safekeeping.
+    location classified. even from me. especially from me.
 
-More than ten alternatives were then compared pairwise, including a
-sandwich "emergency taste inspection", squeaker-removal surgery that
-turned a toy into a sock, a vacuum ambush survived behind a curtain,
-rolling in something dead and smelling "like victory", and a mailman
-who survived despite the dog and the door doing their parts.
+Other candidates considered
+---------------------------
+1. "update: the mailman came. i handled it. the mailbox is now a
+   suggestion."
+2. "good news: i caught the squirrel. bad news: it was your slipper.
+   worse news: it still is."
+3. "i did not eat the couch. the couch started it. also i am sitting
+   on the evidence."
+4. "status: barked at nothing for six minutes. nothing has been
+   warned. you are welcome."
+5. "i buried your car keys in the yard for safekeeping. location
+   classified. even from me. especially from me."
 
-The buried-keys line won those comparisons because it stacks several
-effects without padding: burying valuables is unmistakably dog logic,
-car keys raise the stakes for the owner, "classified" gives the dog a
-deadpan official voice, and the final escalation -- the hiding place is
-secret even, and especially, from the dog who buried them -- lands the
-punch in the last words. It also stays funny on rereading: the dog is
-proud of a security system that has already defeated its only guard.
+Pairwise assessment
+-------------------
+Dog voice:
+    Candidate 1 has the deadpan "update:" framing but the mailbox
+    payoff is about property damage, which any pet could cause.
+    Candidate 2 is funny but the slipper-as-squirrel gag is a stock
+    cartoon beat. Candidate 3 relies on denial, a human courtroom
+    move, so the dog sounds like a lawyer rather than a dog.
+    Candidate 4 captures barking at nothing well, yet it stays
+    abstract: nothing actually happened. Candidate 5 is built on
+    burying things, the single most dog-specific behaviour on the
+    list, and the flat lowercase delivery reads like a dog typing
+    with paws. Edge: candidate 5.
+
+Stakes (car keys):
+    Candidates 1-4 cost the owner a mailbox, a slipper, a couch, or
+    nothing at all. Candidate 5 takes the one object the owner
+    genuinely needs, hides it underground, and frames the loss as a
+    favour ("for safekeeping"). The gap between the dog's pride and
+    the owner's panic is where the comedy lives, and car keys make
+    that gap immediate and concrete. Edge: candidate 5.
+
+Last-word punch:
+    Candidate 1 ends on "suggestion", a decent twist but it explains
+    itself. Candidate 2 ends on "still is", which trails off.
+    Candidate 3 ends on "evidence", a label rather than a turn.
+    Candidate 4 ends on "welcome", warm but predictable. Candidate 5
+    escalates in three short beats -- "location classified", "even
+    from me", "especially from me" -- each one tightening the trap,
+    and the final "me" admits the dog has already forgotten where
+    the keys are. The punch is the last word and it recontextualises
+    everything before it. Edge: candidate 5.
+
+Why this line wins
+------------------
+It is the only candidate that wins all three comparisons. It opens
+like a routine status report, commits a genuinely costly act out of
+pure dog logic, and closes by confessing the information is gone
+forever. No extra context is needed: burying, keys, yard, and
+forgetfulness are all inside the 114 characters.
+
+Format discipline
+-----------------
+The entry is exactly one line of 114 characters, comfortably inside a
+160-character ceiling, so it reads as a single text message rather
+than a paragraph. The lowercase, punctuation-light style is
+deliberate: capitalisation would imply thumbs, planning, and a dog
+who remembers where he dug. The three closing fragments shorten as
+the confession deepens, mimicking a sender who keeps hitting send
+before thinking -- which is also how the keys ended up underground.
+The validation in main() enforces the one-line, length-capped shape
+so a future edit cannot silently break the format.
 """
 
 import os
 
-ENTRY = (
+LINE = (
     "update: i buried your car keys in the yard for safekeeping. "
     "location classified. even from me. especially from me."
 )
 
 
-def main() -> None:
-    """Write the single-line entry to /output/entry.txt."""
-    assert 1 <= len(ENTRY) <= 160, f"entry must be 1-160 chars, got {len(ENTRY)}"
-    assert "\n" not in ENTRY, "entry must be a single line"
-    assert ENTRY.strip(), "entry must not be only whitespace"
+MAX_LENGTH = 160
 
+
+def validate(line: str) -> str:
+    """Enforce the one-liner contract before anything is written."""
+    assert line, "entry line must not be empty"
+    assert "\n" not in line and "\r" not in line, "entry must be one line"
+    assert len(line) <= MAX_LENGTH, (
+        f"entry is {len(line)} chars, over the {MAX_LENGTH}-char ceiling"
+    )
+    assert line == line.strip(), "entry must not have surrounding whitespace"
+    return line
+
+
+def main() -> None:
+    line = validate(LINE)
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(ENTRY)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
+        f.write(line + "\n")
 
 
 if __name__ == "__main__":
